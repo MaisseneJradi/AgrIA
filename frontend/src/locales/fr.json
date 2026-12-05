@@ -312,5 +312,210 @@
     "result": "Résultat",
     "verdict": "Avis",
     "none": "—"
+  },
+  "landing": {
+    "meta": {
+      "title": "AgrIA · Diagnostiquez votre plante où et quand vous voulez"
+    },
+    "nav": {
+      "label": "Sections de la page",
+      "home": "AgrIA, accueil",
+      "how": "Fonctionnement",
+      "safety": "Sécurité",
+      "crops": "Cultures",
+      "offers": "Offres",
+      "scan": "Scanner une feuille",
+      "menu": "Ouvrir le menu",
+      "close": "Fermer le menu"
+    },
+    "hero": {
+      "title": "Gagnez du temps et de la route : diagnostiquez votre plante où et quand vous voulez",
+      "lead": "Plus besoin d'attendre un technicien ni de faire le trajet. Photographiez une feuille malade : AgrIA reconnaît la culture, nomme la maladie ou la carence et ne propose que des traitements homologués en Tunisie.",
+      "second": "Voir une réponse",
+      "facts": {
+        "crops": "14 cultures",
+        "cropsLabel": "de la tomate au palmier dattier",
+        "problems": "51 maladies",
+        "problemsLabel": "et 9 carences reconnues",
+        "languages": "Français, arabe",
+        "languagesLabel": "darija et arabizi compris",
+        "list": "22/05/2024",
+        "listLabel": "liste officielle des produits homologués"
+      }
+    },
+    "zoom": {
+      "title": "Du champ à la tache, en une photo",
+      "step": "Étape {{n}} sur {{total}}",
+      "ch1Title": "Partez de la plante qui change",
+      "ch1": "Taches, jaunissement, feuilles enroulées : commencez par la plante qui vous inquiète.",
+      "ch2Title": "Approchez-vous d'une feuille",
+      "ch2": "Une seule feuille, nette, à la lumière du jour, qui remplit la photo.",
+      "ch3Title": "AgrIA lit la feuille",
+      "ch3": "Les modèles séparent carence et maladie, puis l'agent Vérificateur contrôle la réponse avant de vous l'envoyer.",
+      "alt1": "Rangs de tomates cerises sous serre, les plants chargés de fruits rouges",
+      "alt2": "Plants de tomates sous serre, quatre tomates mûres posées sur un piquet",
+      "alt3": "Feuille de tomate avec une tache brune entourée de jaune",
+      "scanning": "Analyse de la feuille…",
+      "result": "Mildiou de la tomate"
+    },
+    "scan": {
+      "lead": "La photo est redressée et réduite sur votre téléphone avant l'envoi. Ensuite, vous confirmez la culture et AgrIA répond.",
+      "drop": "Prenez la feuille en photo, ou déposez une image ici.",
+      "ready": "Photo ajoutée : AgrIA vérifie que c'est une plante à l'étape suivante",
+      "checking": "Vérification de la photo…",
+      "plant": "Plante reconnue : la photo peut être analysée",
+      "plantName": "Plante reconnue : {{name}}"
+    },
+    "how": {
+      "title": "Une réponse en cartes, en quatre étapes",
+      "lead": "Chaque réponse se lit sur un téléphone, se partage sur WhatsApp, s'imprime ou se lit à voix haute.",
+      "photoTitle": "Photo",
+      "photo": "Une feuille ou un fruit malade, pris avec l'appareil photo ou choisi dans la galerie.",
+      "cropTitle": "Culture",
+      "crop": "AgrIA propose la culture parmi 14 et vous la confirmez d'un geste.",
+      "contextTitle": "Précisions",
+      "context": "Votre gouvernorat et votre parcelle règlent les engrais et le besoin en eau du mois.",
+      "answerTitle": "Réponse",
+      "answer": "Le diagnostic, les produits homologués avec dose et délai avant récolte, la sécurité et la prévention.",
+      "mock": {
+        "label": "Exemple de réponse AgrIA pour une tomate : alternariose, produit homologué, dose et délai avant récolte",
+        "crop": "Tomate",
+        "disease": "Alternariose (brûlure alternarienne)",
+        "products": "Traitements homologués",
+        "product": "Difénoconazole 250 g/l",
+        "doseLabel": "Dose",
+        "dose": "0,5 l/ha",
+        "phiLabel": "Délai avant récolte",
+        "phi": "3 jours",
+        "fracLabel": "Groupe FRAC",
+        "frac": "3",
+        "safety": "Gants, bottes, lunettes et masque pendant la préparation et l'application."
+      }
+    },
+    "safety": {
+      "title": "Dans le doute, AgrIA ne recommande rien",
+      "lead": "Aucune réponse n'est écrite par un modèle de langage : les produits, les doses et les délais viennent des listes officielles et sont choisis par le code.",
+      "diagramLabel": "Comment AgrIA traite votre cas : votre photo et votre message sont analysés, AgrIA cherche la maladie ou la carence, les traitements homologués, les engrais et l'irrigation, puis vérifie tout avant de vous répondre ou de vous orienter vers le CRDA.",
+      "nodes": {
+        "input": "Votre photo et votre message",
+        "coordinator": "Analyse du cas",
+        "diagnosis": "Maladie ou carence",
+        "phyto": "Traitements homologués",
+        "agronomy": "Engrais et irrigation",
+        "verifier": "Double vérification",
+        "answer": "Votre réponse",
+        "crda": "Conseil du CRDA en cas de doute"
+      },
+      "rulesValue": "28 règles",
+      "rules": "bloquantes contrôlent chaque réponse avant l'envoi.",
+      "unlistedValue": "0 produit",
+      "unlisted": "non homologué pour la culture : un seul, même cité, bloque la réponse.",
+      "crdaValue": "3 essais",
+      "crda": "au plus pour rédiger la réponse ; ensuite, AgrIA oriente vers le CRDA."
+    },
+    "crops": {
+      "title": "14 cultures tunisiennes reconnues",
+      "lead": "AgrIA reconnaît la culture sur la photo et vous la propose. Le diagnostic se fait ensuite parmi les maladies et les carences de cette culture.",
+      "alt": "Branche d'olivier avec ses feuilles étroites et des olives vertes et noires",
+      "names": {
+        "tomato": "Tomate",
+        "olive": "Olivier",
+        "citrus": "Agrumes",
+        "pepper": "Poivron, piment",
+        "potato": "Pomme de terre",
+        "grape": "Vigne",
+        "datepalm": "Palmier dattier",
+        "wheat": "Blé",
+        "corn": "Maïs",
+        "apple": "Pommier",
+        "peach": "Pêcher",
+        "cherry": "Cerisier",
+        "strawberry": "Fraisier",
+        "squash": "Courge"
+      },
+      "diseases": "51",
+      "diseasesLabel": "maladies",
+      "deficiencies": "9",
+      "deficienciesLabel": "carences",
+      "fruits": "18",
+      "fruitsLabel": "classes de fruits"
+    },
+    "field": {
+      "title": "Une application faite pour le téléphone, au champ",
+      "lead": "Peu de réseau, du soleil sur l'écran, une main occupée : l'application en tient compte.",
+      "alt": "Feuille de tomate enroulée, avec de larges taches brunes de mildiou",
+      "offlineTitle": "Fonctionne sans réseau",
+      "offline": "Sans réseau, la photo attend sur le téléphone et part au retour du réseau, avec votre accord.",
+      "dialectTitle": "Comprend la darija",
+      "dialect": "Écrivez comme vous parlez : français, arabe, darija ou arabizi. La réponse arrive en français ou en arabe.",
+      "historyTitle": "Garde vos 10 dernières réponses",
+      "history": "Sur le téléphone seulement, en texte, avec la date. Un bouton efface tout.",
+      "installTitle": "S'installe depuis le navigateur",
+      "install": "Sans magasin d'applications. Une fois installée, elle s'ouvre même hors ligne."
+    },
+    "offers": {
+      "title": "Offres pour les agriculteurs et leurs partenaires",
+      "lead": "Le diagnostic est gratuit pour l'agriculteur. Les structures qui accompagnent les exploitations ont leur propre offre.",
+      "demo": "Demander une démo",
+      "write": "Écrire à l'équipe",
+      "languages": "Application, réponses et accompagnement en français et en arabe.",
+      "farmer": {
+        "name": "Agriculteur",
+        "price": "Gratuit",
+        "note": "Sans compte et sans inscription",
+        "items": [
+          "Diagnostic sur photo pour 14 cultures",
+          "Produits homologués, dose et délai avant récolte",
+          "Engrais et besoin en eau du mois",
+          "Historique sur le téléphone"
+        ]
+      },
+      "coop": {
+        "name": "Coopératives et groupements",
+        "price": "Sur devis",
+        "note": "Pour suivre les diagnostics de vos adhérents",
+        "subject": "Démo AgrIA pour une coopérative",
+        "items": [
+          "Journal des analyses, filtré par culture et gouvernorat",
+          "Justesse des diagnostics par culture",
+          "Export CSV des analyses",
+          "Avis des agriculteurs sur chaque réponse"
+        ]
+      },
+      "partners": {
+        "name": "CRDA et distributeurs",
+        "price": "Sur devis",
+        "note": "Pour les techniciens et les points de vente",
+        "subject": "AgrIA pour un CRDA ou un distributeur",
+        "items": [
+          "Cas douteux orientés vers vos techniciens",
+          "Liste des produits homologués à jour",
+          "Réponses en français et en arabe",
+          "Photos gardées seulement avec l'accord de l'agriculteur"
+        ]
+      }
+    },
+    "close": {
+      "title": "Un diagnostic commence par une photo de feuille",
+      "lead": "Gratuit, sans compte, en français ou en arabe."
+    },
+    "footer": {
+      "links": "Liens du site",
+      "rights": "© {{year}} AgrIA. Tous droits réservés.",
+      "privacy": "Confidentialité et limites",
+      "credits": "Photographies via Wikimedia Commons"
+    }
+  },
+  "credits": {
+    "title": "Crédits des photographies",
+    "lead": "Les photographies du site viennent de Wikimedia Commons, sous licence libre. Merci à leurs auteurs.",
+    "author": "Auteur :",
+    "licence": "Licence :",
+    "source": "Voir la photo source",
+    "note": "Les photographies sous licence CC BY-SA ont été recadrées et compressées pour le site ; elles restent sous la même licence.",
+    "back": "Retour à l'accueil"
+  },
+  "demo": {
+    "badge": "Mode démo : réponses d'exemple, pas un vrai diagnostic"
   }
 }

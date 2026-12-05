@@ -1,75 +1,63 @@
-import { FlaskConical, History, Info, Leaf } from "lucide-react";
-import { Link, Outlet } from "react-router-dom";
-import { useHealth } from "@/api/queries";
-import { QueueSender } from "@/features/queue/QueueSender";
+import { FlaskConical, History } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Alert, LanguageSwitch, ThemeSwitch } from "@/components/ui";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { useHealth } from "@/api/queries";
+import { Alert, LanguageSwitch } from "@/components/ui";
+import { LandingFooter, Mark } from "@/features/landing/LandingChrome";
 import { useOnline } from "@/lib/useOnline";
 
-/** Header (name, language always visible, theme), the page, the reminder about the CRDA. */
+/** The pages after the home page (the steps of the flow, history, about, admin, credits), in the design of the
+ * site: the same header and footer, the page on the cream ground, the language always visible. */
 export function Layout() {
   const { t } = useTranslation();
   const online = useOnline();
   const health = useHealth();
+  // the steps of the flow have their own full-width band (StepPage); the other pages sit in a column
+  const step = ["/culture", "/precisions", "/reponse"].includes(useLocation().pathname);
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="lp flex min-h-dvh flex-col bg-bg">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3"
       >
         {t("app.skip")}
       </a>
-      <QueueSender />
-      <header className="sticky top-0 z-30 bg-primary text-on-primary print:static print:bg-transparent print:text-text">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
-          <Link to="/" className="flex min-h-touch flex-1 items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-on-accent">
-              <Leaf className="size-6" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block font-display text-xl font-bold leading-none">{t("app.name")}</span>
-              <span className="block text-sm opacity-90">{t("app.tagline")}</span>
-            </span>
+      <header className="sticky top-0 z-30 h-[var(--nav)] border-b border-border/60 bg-bg/90 text-text backdrop-blur-lg print:static print:border-0">
+        <div className="lp-wrap flex h-full items-center gap-3">
+          <Link to="/" aria-label={t("landing.nav.home")} className="lp-link-plain me-auto min-h-touch">
+            <Mark />
           </Link>
-          <LanguageSwitch className="text-text print:hidden" />
+          <Link to="/historique" className="lp-navlink hidden sm:inline-flex print:hidden">
+            <History className="size-5" aria-hidden="true" />
+            {t("nav.history")}
+          </Link>
+          <LanguageSwitch className="print:hidden" />
         </div>
       </header>
       {health.data?.mode_test && (
         <div role="status" className="bg-warning-bg text-warning print:hidden">
-          <p className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2 font-semibold">
+          <p className="lp-wrap flex items-center gap-2 py-2 font-semibold">
             <FlaskConical className="size-5 shrink-0" aria-hidden="true" />
             {t("test.banner")}
           </p>
         </div>
       )}
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+      <main
+        id="main"
+        className={step ? "w-full flex-1" : "mx-auto w-full max-w-3xl flex-1 px-6 pb-16 pt-8 sm:pt-12"}
+      >
         {!online && (
-          <Alert tone="danger" className="mb-4">
-            {t("net.offline")}
-          </Alert>
+          <div className={step ? "lp-wrap pt-4" : undefined}>
+            <Alert tone="danger" className="mb-4">
+              {t("net.offline")}
+            </Alert>
+          </div>
         )}
         <Outlet />
       </main>
-      <footer className="mx-auto w-full max-w-3xl space-y-3 px-4 pb-32 text-center text-sm text-muted print:pb-0">
-        <nav aria-label={t("nav.menu")} className="flex flex-wrap justify-center gap-2 print:hidden">
-          <Link
-            to="/historique"
-            className="inline-flex min-h-touch items-center gap-2 rounded-xl px-3 font-semibold text-text hover:bg-surface-2"
-          >
-            <History className="size-5" aria-hidden="true" />
-            {t("nav.history")}
-          </Link>
-          <Link
-            to="/a-propos"
-            className="inline-flex min-h-touch items-center gap-2 rounded-xl px-3 font-semibold text-text hover:bg-surface-2"
-          >
-            <Info className="size-5" aria-hidden="true" />
-            {t("nav.about")}
-          </Link>
-        </nav>
-        <p>{t("app.footer")}</p>
-        <ThemeSwitch className="print:hidden" />
-      </footer>
+      <div className="print:hidden">
+        <LandingFooter compact />
+      </div>
     </div>
   );
 }

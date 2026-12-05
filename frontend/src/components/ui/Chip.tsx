@@ -28,7 +28,7 @@ export function Chip({
         onSelectedChange?.(!selected);
       }}
       className={cn(
-        "inline-flex min-h-touch items-center gap-2 rounded-full border-2 px-4 py-2 text-base font-medium transition-colors",
+        "fx-choice inline-flex min-h-touch items-center gap-2 rounded-full border-2 px-4 py-2 text-base font-medium",
         selected
           ? "border-primary bg-primary text-on-primary"
           : "border-border bg-surface text-text hover:bg-surface-2",

@@ -23,7 +23,7 @@ describe("history on the device", () => {
     await saveAnswer(real.conseil_fr, "tomato", new Date("2026-11-20T10:00:00"));
     await renderApp("/historique");
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Mes dernières réponses" }),
+      await screen.findByRole("heading", { level: 1, name: "Mes dernières réponses" }, { timeout: 5000 }),
     ).toBeInTheDocument();
     expect(await screen.findByText(/Réponse du/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Voir" }));

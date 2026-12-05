@@ -47,7 +47,14 @@ export class TimeoutError extends Error {
 // one analysis at a time on the server (4 GB GPU) and the VLM: a diagnosis can take a minute on a busy server
 export const TIMEOUT_MS = { lists: 20_000, identify: 60_000, diagnose: 120_000 };
 
+/** demo mode (no backend): the recorded answers, loaded only in a demo build (src/demo) */
+export const DEMO = import.meta.env.VITE_DEMO === "true";
+
 async function request<T>(path: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS.lists): Promise<T> {
+  if (DEMO) {
+    const { demoRequest } = await import("@/demo/demoApi");
+    return (await demoRequest(path, init)) as T;
+  }
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
   let res: Response;

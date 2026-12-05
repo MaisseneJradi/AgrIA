@@ -102,6 +102,7 @@ export function AnswerStep() {
     <StepPage
       step="answer"
       title={t("answer.title")}
+      scanning={run.isPending}
       actions={
         <Button
           block

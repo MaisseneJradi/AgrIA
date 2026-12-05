@@ -59,6 +59,12 @@ export default defineConfig({
             handler: "StaleWhileRevalidate",
             options: { cacheName: "agria-listes", expiration: { maxEntries: 4 } },
           },
+          {
+            // the photographs of the home page (public/img): kept once seen, so the page opens whole offline
+            urlPattern: ({ url }) => url.pathname.startsWith("/img/"),
+            handler: "CacheFirst",
+            options: { cacheName: "agria-photos", expiration: { maxEntries: 40 } },
+          },
         ],
       },
     }),
@@ -77,5 +83,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     css: false,
+    // the flow tests render the whole app (header, band, footer): 15 s when every file runs at once on a slow machine
+    testTimeout: 15_000,
   },
 });

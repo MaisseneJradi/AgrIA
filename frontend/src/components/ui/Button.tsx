@@ -51,8 +51,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-xl border-2 px-5 py-2",
-        "text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-full border-2 px-6 py-2",
+        "text-base font-semibold transition-[color,background-color,transform] duration-150",
+        "enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50",
         VARIANTS[variant],
         block && "w-full",
         className,

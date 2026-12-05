@@ -81,11 +81,11 @@ test("a photo that is not a plant is refused with a way back", async ({ page }) 
   await mockApi(page, { identify: { feuille: false, photo_plante: false, routage: "other" } });
   await page.goto("/");
   await page.getByTestId("camera-input").setInputFiles(PHOTO);
-  await page.getByRole("button", { name: "Continuer" }).click();
-  await expect(page.getByText("Ce n'est pas une plante")).toBeVisible();
+  // refused at once on the home page, in red: no way on but another photo
+  await expect(page.getByRole("alert")).toContainText("Ce n'est pas une plante");
+  await expect(page.getByRole("button", { name: "Continuer" })).toHaveCount(0);
   await noSeriousAxe(page);
-  await page.getByRole("button", { name: "Reprendre une photo" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("button", { name: "Reprendre une photo" })).toBeVisible();
 });
 
 test("unreliable diagnosis: the questions only, no product", async ({ page }) => {
@@ -185,7 +185,14 @@ test("installable app: manifest, icons, service worker; the app opens offline", 
   await page.reload(); // the service worker now controls the page
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Prenez une photo de la plante" })).toBeVisible();
+  // the home page opens offline: its h1, and the scanner (step 1) with the offline notice
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Gagnez du temps et de la route : diagnostiquez votre plante où et quand vous voulez",
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Prenez une photo de la plante" })).toBeVisible();
   await expect(page.getByText(/Pas de connexion/)).toBeVisible();
   await context.setOffline(false);
 });

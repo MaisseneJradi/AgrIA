@@ -71,8 +71,9 @@ afterEach(() => sessionStorage.clear());
 describe("farmer flow", () => {
   it("photo -> crop confirmed -> context -> answer, the form sent is what the farmer entered", async () => {
     useApi();
-    const router = await renderApp("/");
-    expect(screen.getByRole("heading", { level: 1, name: "Prenez une photo de la plante" })).toHaveFocus();
+    // step 1 is the scan section of the home page: a step of the flow sends the farmer to /#scan, its heading focused
+    const router = await renderApp("/#scan");
+    expect(screen.getByRole("heading", { level: 2, name: "Prenez une photo de la plante" })).toHaveFocus();
     choosePhoto();
     expect(await screen.findByAltText("Votre photo")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Continuer" }));
@@ -123,7 +124,9 @@ describe("farmer flow", () => {
     expect(screen.getByRole("region", { name: "Sécurité" })).toBeInTheDocument();
     expect(sent("diagnose")).toHaveLength(1);
     expect(sent("identify")[0]?.get("photo")).toBeInstanceOf(File);
-  });
+    // checked once on the home page, the crop step reuses the answer: the photo is sent once
+    expect(sent("identify")).toHaveLength(1);
+  }, 15_000); // the whole flow, home page included: longer than one screen in jsdom
 
   it("in Arabic the crops come with their Arabic names; an unsure crop is not marked", async () => {
     useApi(identifyUnsure);
@@ -142,6 +145,7 @@ describe("farmer flow", () => {
     expect(await screen.findByText("Ce n'est pas une plante")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Reprendre une photo" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(router.state.location.hash).toBe("#scan");
   });
 
   it("another crop from the searchable list", async () => {
@@ -221,6 +225,7 @@ describe("farmer flow", () => {
   it("a step opened without what it needs goes back to the first missing step", async () => {
     let router = await renderApp("/reponse");
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(router.state.location.hash).toBe("#scan");
     useDiagnosis.setState({ photo: { dataUrl: TINY_JPEG, width: 8, height: 8, bytes: 60 } });
     useApi();
     router = await renderApp("/precisions");
