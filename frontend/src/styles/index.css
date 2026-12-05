@@ -98,3 +98,648 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Home page (src/features/landing). One wrap for every section (equal edges), sections one screen tall at least,
+   soft cards, the hover layer (lift, zoom, press), the hero's entrance once on load, the scan of the zoom moment.
+   Only logical properties, so the page turns right to left in Arabic.
+   --------------------------------------------------------------------------------------------------------------- */
+@layer components {
+  .lp {
+    --nav: 4.5rem;
+    --gut: 1.5rem;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (min-width: 640px) {
+    .lp {
+      --gut: 3rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .lp {
+      --gut: 5rem;
+    }
+  }
+
+  .lp-wrap {
+    width: min(100% - 2 * var(--gut), 80rem);
+    margin-inline: auto;
+  }
+  .lp-section {
+    @apply relative flex min-h-svh flex-col;
+    padding-block: clamp(6rem, 13vh, 7.5rem) clamp(4rem, 9vh, 5rem);
+    scroll-margin-top: 0;
+  }
+  .lp-h2 {
+    @apply font-display tracking-tight;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
+    font-weight: 400;
+  }
+  [lang="ar"] .lp-h2,
+  [lang="ar"] .lp h1 {
+    @apply font-bold;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  .lp-lead {
+    @apply max-w-2xl text-lg leading-relaxed text-muted;
+  }
+
+  /* buttons and links: they step on hover and press on click */
+  .lp-btn {
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold;
+    transition:
+      transform 0.2s var(--ease-out),
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .lp-btn:hover {
+    transform: translateY(-1px);
+  }
+  .lp-btn:active,
+  .lp-press:active {
+    transform: translateY(0) scale(0.97);
+  }
+  .lp-press {
+    transition: transform 0.15s var(--ease-out);
+  }
+  .lp-btn--primary {
+    background: #12261b;
+    color: #f3efe2;
+    box-shadow: 0 6px 20px -8px rgb(18 38 27 / 0.55);
+  }
+  .lp-btn--primary:hover {
+    background: #1f3d2b;
+  }
+  .dark .lp-btn--primary,
+  .lp .dark .lp-btn--primary {
+    background: #a8d672;
+    color: #12261b;
+  }
+  .dark .lp-btn--primary:hover {
+    background: #bce38f;
+  }
+  .lp-btn--glass {
+    background: rgb(243 239 226 / 0.7);
+    color: #12261b;
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px rgb(18 38 27 / 0.15);
+  }
+  .lp-btn--glass:hover {
+    background: rgb(243 239 226 / 0.92);
+  }
+  .lp-btn--outline {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .lp-btn--outline:hover {
+    @apply bg-text text-bg;
+  }
+
+  .lp-link-plain {
+    @apply inline-flex items-center;
+  }
+  .lp-navlink,
+  .lp-footlink {
+    @apply relative inline-flex min-h-touch items-center gap-2 px-3 font-medium;
+  }
+  .lp-footlink {
+    @apply px-0;
+  }
+  .lp-navlink::after,
+  .lp-footlink::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.75rem;
+    bottom: 0.6rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .lp-footlink::after {
+    inset-inline: 0;
+  }
+  [dir="rtl"] .lp-navlink::after,
+  [dir="rtl"] .lp-footlink::after {
+    transform-origin: right;
+  }
+  .lp-navlink:hover::after,
+  .lp-footlink:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* cards, frames, photographs: a card lifts 2px, a photograph zooms inside its frame */
+  .lp-card {
+    @apply rounded-[1.75rem] border border-border/70 bg-surface;
+    transition:
+      transform 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out);
+  }
+  .lp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgb(18 38 27 / 0.35);
+  }
+  .lp-card--featured {
+    background: #12261b;
+    color: #f3efe2;
+    border-color: transparent;
+  }
+  .lp-frame {
+    @apply relative overflow-hidden rounded-[1.75rem] bg-surface-2;
+  }
+  .lp-photo {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .lp-frame:hover .lp-photo,
+  .lp-card:hover .lp-photo {
+    transform: scale(1.03);
+  }
+
+  /* the phone that shows a real answer */
+  .lp-device {
+    @apply overflow-hidden rounded-[2.25rem] border border-border bg-bg;
+    box-shadow:
+      0 0 0 10px rgb(var(--surface-2)),
+      0 40px 80px -40px rgb(18 38 27 / 0.45);
+  }
+
+  /* hero: a soft veil on the sky side so the words read, the photograph stays whole */
+  .lp-hero__veil {
+    background: linear-gradient(
+      180deg,
+      rgb(243 239 226 / 0.9) 0%,
+      rgb(243 239 226 / 0.78) 42%,
+      rgb(243 239 226 / 0.35) 62%,
+      rgb(243 239 226 / 0) 78%
+    );
+  }
+  .lp-hero__photo {
+    animation: lp-settle 1.6s var(--ease-out) both;
+  }
+  /* the hero enters once: each block rises and is uncovered from its foot. No fade: the colours (and their contrast)
+     are the final ones from the first frame. */
+  .lp-enter {
+    animation: lp-enter 0.9s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes lp-enter {
+    from {
+      transform: translateY(24px);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      transform: none;
+      clip-path: inset(0 0 -20% 0);
+    }
+  }
+  @keyframes lp-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lp-settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* zoom moment: the scan line and its grid, the reticle that finds the spot */
+  .lp-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(168 214 114 / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(168 214 114 / 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 calc(var(--q, 0) * 100%),
+      transparent calc(var(--q, 0) * 100% + 1%)
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #000 calc(var(--q, 0) * 100%),
+      transparent calc(var(--q, 0) * 100% + 1%)
+    );
+  }
+  .lp-scan__line {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--q, 0) * 100%);
+    height: 2px;
+    background: #a8d672;
+    box-shadow:
+      0 0 24px 6px rgb(168 214 114 / 0.55),
+      0 -60px 60px -20px rgb(168 214 114 / 0.25);
+  }
+  .lp-reticle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .lp-reticle__box {
+    position: absolute;
+    left: -5.5rem;
+    top: -4.5rem;
+    width: 11rem;
+    height: 9rem;
+    border-radius: 1.25rem;
+    border: 2px solid #a8d672;
+    box-shadow:
+      0 0 0 9999px rgb(18 38 27 / calc(var(--r, 0) * 0.35)),
+      0 0 30px rgb(168 214 114 / 0.5);
+    transform: scale(calc(1.35 - var(--r, 0) * 0.35));
+  }
+  .lp-reticle__label {
+    position: absolute;
+    left: -5.5rem;
+    top: 5.25rem;
+    min-width: 13rem;
+    border-radius: 1rem;
+    background: rgb(243 239 226 / 0.94);
+    color: #12261b;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.4);
+  }
+  @media (max-width: 639px) {
+    /* phone: the panel sits at the foot, the label goes above the box */
+    .lp-reticle__label {
+      top: auto;
+      bottom: 5.25rem;
+    }
+  }
+  .lp-reticle__found {
+    display: none;
+  }
+  .lp-reticle[data-found="true"] .lp-reticle__found {
+    display: block;
+    animation: lp-rise 0.5s var(--ease-out) both;
+  }
+  .lp-reticle[data-found="true"] .lp-reticle__searching {
+    display: none;
+  }
+
+  /* the scanner frame of step 1 */
+  .lp-corner {
+    position: absolute;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-color: #a8d672;
+    border-style: solid;
+    border-width: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .lp-corner--ts {
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    border-block-start-width: 3px;
+    border-inline-start-width: 3px;
+    border-start-start-radius: 1rem;
+  }
+  .lp-corner--te {
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    border-block-start-width: 3px;
+    border-inline-end-width: 3px;
+    border-start-end-radius: 1rem;
+  }
+  .lp-corner--bs {
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    border-block-end-width: 3px;
+    border-inline-start-width: 3px;
+    border-end-start-radius: 1rem;
+  }
+  .lp-corner--be {
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    border-block-end-width: 3px;
+    border-inline-end-width: 3px;
+    border-end-end-radius: 1rem;
+  }
+  .lp-sweep {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: #a8d672;
+    box-shadow: 0 0 24px 6px rgb(168 214 114 / 0.6);
+    animation: lp-sweep 1.6s var(--ease-out) both;
+  }
+  @keyframes lp-sweep {
+    from {
+      top: 0;
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+  .lp-pulse {
+    box-shadow: 0 0 0 0 rgb(168 214 114 / 0.5);
+    animation: lp-ring 2.8s ease-out 3;
+  }
+  @keyframes lp-ring {
+    to {
+      box-shadow: 0 0 0 22px rgb(168 214 114 / 0);
+    }
+  }
+
+  /* the agents' diagram: nodes joined by lines, three pulses run along each line, then rest */
+  .lp-node {
+    @apply grid min-h-touch place-items-center rounded-2xl border border-border bg-bg px-4 py-3 text-center text-sm font-semibold;
+  }
+  .lp-node--main {
+    @apply border-transparent bg-primary text-on-primary;
+  }
+  .lp-node--check {
+    @apply border-2 border-success bg-success-bg text-success;
+  }
+  .lp-node--muted {
+    @apply border-dashed font-medium text-muted;
+  }
+  .lp-line {
+    @apply relative mx-auto block h-8 w-0.5 shrink-0 bg-border lg:mx-0 lg:h-0.5 lg:w-auto lg:flex-1;
+    min-width: 1.5rem;
+  }
+  @media (max-width: 1023px) {
+    .lp-line {
+      min-width: 0;
+    }
+  }
+  .lp-line__pulse {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #a8d672;
+    box-shadow: 0 0 10px #a8d672;
+    inset-inline-start: -3px;
+    top: -4px;
+    animation: lp-down 2.6s ease-in-out 3 both;
+  }
+  @media (min-width: 1024px) {
+    .lp-line__pulse {
+      top: -3px;
+      animation-name: lp-across;
+    }
+  }
+  @keyframes lp-down {
+    from {
+      top: -4px;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      top: calc(100% - 4px);
+      opacity: 0;
+    }
+  }
+  @keyframes lp-across {
+    from {
+      inset-inline-start: -4px;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      inset-inline-start: calc(100% - 4px);
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Steps of the flow (StepPage): the green band of the scanner, the photo in a frame seen in depth, the panel that
+   rises out of the band, its blocks one after the other. No fade (the colours are final from the first frame: the
+   contrast is checked by axe at once); under reduced motion everything rests (rule at the top of this file).
+   --------------------------------------------------------------------------------------------------------------- */
+@layer components {
+  .fx-band__glow {
+    position: absolute;
+    inset: -30% -10% auto auto;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(168 214 114 / 0.22), transparent);
+    pointer-events: none;
+  }
+  [dir="rtl"] .fx-band__glow {
+    inset: -30% auto auto -10%;
+  }
+
+  /* the photo: a card in perspective, it turns to face the farmer when the step opens */
+  .fx-photo3d {
+    perspective: 1000px;
+    width: min(15rem, 60vw);
+  }
+  .fx-photo3d__card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.08) inset,
+      0 40px 60px -30px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(168 214 114 / 0.25);
+    transform: rotateY(-16deg) rotateX(8deg);
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-out);
+    animation: fx-turn-in 1s var(--ease-out) both;
+  }
+  [dir="rtl"] .fx-photo3d__card {
+    transform: rotateY(16deg) rotateX(8deg);
+    animation-name: fx-turn-in-rtl;
+  }
+  .fx-photo3d:hover .fx-photo3d__card {
+    transform: rotateY(0) rotateX(0) translateY(-4px);
+  }
+  .fx-photo3d__card .lp-corner {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  @keyframes fx-turn-in {
+    from {
+      transform: rotateY(-55deg) rotateX(18deg) translateZ(-80px);
+    }
+  }
+  @keyframes fx-turn-in-rtl {
+    from {
+      transform: rotateY(55deg) rotateX(18deg) translateZ(-80px);
+    }
+  }
+  /* the server is reading the photo: a line sweeps it, again and again, until the answer comes */
+  .fx-scanloop {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: #a8d672;
+    box-shadow:
+      0 0 24px 6px rgb(168 214 114 / 0.6),
+      0 -50px 50px -20px rgb(168 214 114 / 0.3);
+    animation: fx-scanloop 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes fx-scanloop {
+    to {
+      top: calc(100% - 2px);
+    }
+  }
+
+  /* the panel rises out of the band, tipped back, then its blocks come one after the other */
+  .fx-sheet {
+    border-radius: 2rem;
+    background: rgb(var(--surface));
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 30px 60px -30px rgb(18 38 27 / 0.35),
+      0 0 0 1px rgb(var(--border) / 0.6);
+    transform-origin: 50% 0;
+    animation: fx-sheet-in 0.9s var(--ease-out) both;
+  }
+  @keyframes fx-sheet-in {
+    from {
+      transform: perspective(1200px) rotateX(14deg) translateY(48px) scale(0.97);
+    }
+  }
+  .fx-sheet > *,
+  .fx-sheet [aria-live] > * {
+    animation: lp-enter 0.7s var(--ease-out) both;
+  }
+  .fx-sheet > :nth-child(2),
+  .fx-sheet [aria-live] > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .fx-sheet > :nth-child(3),
+  .fx-sheet [aria-live] > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .fx-sheet > :nth-child(4),
+  .fx-sheet [aria-live] > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .fx-sheet > :nth-child(n + 5),
+  .fx-sheet [aria-live] > :nth-child(n + 5) {
+    animation-delay: 360ms;
+  }
+
+  /* a choice (crop, market): it lifts under the pointer, the chosen one stands forward */
+  .fx-choice {
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
+  }
+  .fx-choice:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -20px rgb(18 38 27 / 0.45);
+  }
+  .fx-choice[aria-pressed="true"] {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 20px 40px -22px rgb(18 38 27 / 0.6);
+  }
+}
+
+/* Steps: the farm photograph of the home page behind the band, and the soft 3D of the analysis. */
+@layer components {
+  .fx-band__photo {
+    transform: scale(1.08);
+    filter: blur(2px) saturate(1.1);
+  }
+  .fx-band__veil {
+    background:
+      linear-gradient(180deg, rgb(18 38 27 / 0.72) 0%, rgb(18 38 27 / 0.86) 70%, rgb(18 38 27 / 0.96) 100%),
+      linear-gradient(90deg, rgb(18 38 27 / 0.55), transparent 70%);
+  }
+  [dir="rtl"] .fx-band__veil {
+    background:
+      linear-gradient(180deg, rgb(18 38 27 / 0.72) 0%, rgb(18 38 27 / 0.86) 70%, rgb(18 38 27 / 0.96) 100%),
+      linear-gradient(270deg, rgb(18 38 27 / 0.55), transparent 70%);
+  }
+
+  /* the analysis is running: the photo floats and turns slowly in depth, two scan rings orbit around it */
+  .fx-photo3d {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .fx-photo3d[data-scanning] .fx-photo3d__card {
+    animation:
+      fx-turn-in 1s var(--ease-out) both,
+      fx-float 5s ease-in-out 1s infinite;
+  }
+  [dir="rtl"] .fx-photo3d[data-scanning] .fx-photo3d__card {
+    animation:
+      fx-turn-in-rtl 1s var(--ease-out) both,
+      fx-float-rtl 5s ease-in-out 1s infinite;
+  }
+  @keyframes fx-float {
+    0%,
+    100% {
+      transform: rotateY(-16deg) rotateX(8deg) translateY(0);
+    }
+    50% {
+      transform: rotateY(10deg) rotateX(3deg) translateY(-12px);
+    }
+  }
+  @keyframes fx-float-rtl {
+    0%,
+    100% {
+      transform: rotateY(16deg) rotateX(8deg) translateY(0);
+    }
+    50% {
+      transform: rotateY(-10deg) rotateX(3deg) translateY(-12px);
+    }
+  }
+  .fx-orbit {
+    position: absolute;
+    inset: -14%;
+    border-radius: 9999px;
+    border: 1.5px solid rgb(168 214 114 / 0.45);
+    transform: rotateX(72deg) rotateZ(0deg);
+    animation: fx-orbit 6s linear infinite;
+    pointer-events: none;
+  }
+  .fx-orbit::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #a8d672;
+    box-shadow: 0 0 14px 4px rgb(168 214 114 / 0.7);
+  }
+  .fx-orbit--2 {
+    inset: -24%;
+    border-color: rgb(243 239 226 / 0.25);
+    animation-duration: 9s;
+    animation-direction: reverse;
+  }
+  @keyframes fx-orbit {
+    to {
+      transform: rotateX(72deg) rotateZ(360deg);
+    }
+  }
+}

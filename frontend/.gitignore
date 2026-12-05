@@ -4,3 +4,4 @@ stats.html
 coverage/
 test-results/
 playwright-report/
+dist-demo/

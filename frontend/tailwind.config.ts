@@ -36,7 +36,7 @@ export default {
       fontSize: { base: ["1rem", { lineHeight: "1.6" }] },
       minHeight: { touch: "3rem" },
       minWidth: { touch: "3rem" },
-      borderRadius: { card: "1.25rem" },
+      borderRadius: { card: "1.75rem" },
       boxShadow: { card: "0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .06)" },
       keyframes: {
         "sheet-in": { from: { transform: "translateY(100%)" }, to: { transform: "translateY(0)" } },

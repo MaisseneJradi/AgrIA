@@ -2,9 +2,11 @@
 // to compare with the budget of 200 KB. The other chunks are loaded later (lazy pages). Detail: stats.html.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
-const DIST = new URL("../dist/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+// fileURLToPath: decodes the path (a folder with a space or an accent works too)
+const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const BUDGET_KB = 200;
 const kb = (n) => (n / 1024).toFixed(1);
 const gz = (file) => gzipSync(readFileSync(join(DIST, file)), { level: 9 }).length;

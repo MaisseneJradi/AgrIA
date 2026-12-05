@@ -52,6 +52,7 @@ export function CropStep() {
     <StepPage
       step="crop"
       title={t("crop.title")}
+      scanning={run.isPending}
       actions={
         <>
           <Button variant="secondary" onClick={() => navigate(STEP_PATH.photo)}>
@@ -63,14 +64,6 @@ export function CropStep() {
         </>
       }
     >
-      {photo && (
-        <img
-          src={photo.dataUrl}
-          alt={t("photo.preview")}
-          className="mx-auto max-h-40 w-auto rounded-xl border border-border object-contain"
-        />
-      )}
-
       {run.isPending && <SkeletonBlock lines={3} label={t("crop.identifying")} />}
       {run.isPending && <p className="text-muted">{t("crop.identifying")}</p>}
 
@@ -127,7 +120,7 @@ export function CropStep() {
                   aria-pressed={selected}
                   onClick={() => setCrop(code)}
                   className={cn(
-                    "flex min-h-16 items-center gap-4 rounded-card border-2 px-4 py-3 text-start text-lg font-semibold",
+                    "fx-choice flex min-h-16 items-center gap-4 rounded-card border-2 px-5 py-3 text-start text-lg font-semibold",
                     selected
                       ? "border-primary bg-primary text-on-primary"
                       : "border-border bg-surface text-text hover:bg-surface-2",

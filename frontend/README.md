@@ -64,7 +64,7 @@ Le test `tests/api/test_api.py` échoue si `openapi.json` n'est plus à jour, ou
 ## Parcours de l'agriculteur (étape 2)
 | Adresse | Étape | Route de l'API |
 |---|---|---|
-| `/` | photo (appareil photo ou galerie) | — |
+| `/#scan` | photo (appareil photo, galerie ou glisser-déposer), dans la page d'accueil | — |
 | `/culture` | culture à confirmer | `POST /identify` |
 | `/precisions` | message, gouvernorat, précisions sur la parcelle | `GET /gouvernorats` |
 | `/reponse` | réponse | `POST /diagnose` |
@@ -109,11 +109,29 @@ Le test `tests/api/test_api.py` échoue si `openapi.json` n'est plus à jour, ou
   - les analyses, avec des filtres par culture, gouvernorat et avis ;
   - un export CSV (`/admin/journal.csv`).
 
+## Page d'accueil (site vitrine)
+`/` est la page d'accueil (`src/features/landing/`). L'étape photo du parcours en fait partie : c'est la section `#scan`.
+- **Sections :**
+  - hero sur photo (oliveraie) ;
+  - zoom au défilement du champ à la feuille, puis le scan qui trouve la tache (`ZoomScan.tsx`) ;
+  - le scanner (étape 1, `PhotoPicker.tsx`) ;
+  - le fonctionnement, avec une vraie réponse de l'API dessinée dans un téléphone ;
+  - la sécurité (schéma des agents, 28 règles) ;
+  - les 14 cultures ;
+  - l'usage au champ ;
+  - les offres, sans prix (« Sur devis ») ;
+  - le pied de page avec le © et les crédits photo.
+- **Retour à l'étape photo :** une étape qui la renvoie (« Reprendre une photo », accès direct à une étape) ouvre `/#scan`. La page défile jusqu'au scanner et son titre reçoit le focus.
+- **Zoom :** la section fait trois écrans. La scène reste fixe (`position: sticky`) et suit la barre de défilement. Avec « réduire les animations », elle devient trois étapes fixes côte à côte. Les textes sont toujours dans le HTML.
+- **Photos :** `public/img/*.webp` en 640, 1280 et 1920 px. Le service worker les garde après la première visite (`agria-photos`). Ce sont des photos libres de Wikimedia Commons (CC0, CC BY, CC BY-SA), en attendant des photos de fermes tunisiennes. Pour chacune, `src/features/landing/photos.ts` donne l'auteur, la licence et la source, et `/credits` les liste. Le pied de page y renvoie en une ligne.
+- **Contact des offres :** `mailto:contact@agria.example`, à remplacer par la vraie adresse.
+
 ## Organisation
 ```
 src/api/            client typé (client.ts), requêtes TanStack Query (queries.ts), schéma généré
 src/features/       diagnosis (parcours), answer (cartes), history, queue (envoi différé), test-mode
-src/pages/          About, History, AdminTest (chargées à part), Styleguide (développement seulement)
+src/features/landing/  page d'accueil : sections, zoom, photos et crédits
+src/pages/          About, History, AdminTest, Credits (chargées à part), Styleguide (développement seulement)
 src/app/            routeur, mise en page (en-tête, langue, thème)
 src/components/ui/  Button, Chip, Card, Alert, Stepper, BottomSheet, Toast, Skeleton, LanguageSwitch,
                     ThemeSwitch, ConfidenceBadge (+ un test chacun, en LTR et RTL)

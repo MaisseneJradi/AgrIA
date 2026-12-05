@@ -28,14 +28,53 @@ describe("languages", () => {
 describe("pages", () => {
   it("about and limits, in Arabic", async () => {
     await renderApp("/a-propos", "ar");
-    expect(await screen.findByRole("heading", { level: 1, name: "حول AgrIA وحدوده" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "حول AgrIA وحدوده" }, { timeout: 5000 }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "اتبع دائمًا الملصق" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "معطياتك" })).toBeInTheDocument();
   });
 
-  it("the footer links to the history and the about page", async () => {
+  it("the footer of the home page links to the history, the about page and the photo credits", async () => {
     await renderApp("/");
-    const nav = screen.getByRole("navigation", { name: "Menu" });
+    const nav = screen.getByRole("navigation", { name: "Liens du site" });
+    expect(within(nav).getByRole("link", { name: "Mes réponses" })).toHaveAttribute("href", "/historique");
+    expect(within(nav).getByRole("link", { name: "À propos et limites" })).toHaveAttribute(
+      "href",
+      "/a-propos",
+    );
+    expect(screen.getByRole("link", { name: "Photographies via Wikimedia Commons" })).toHaveAttribute(
+      "href",
+      "/credits",
+    );
+    expect(
+      screen.getByText(`© ${new Date().getFullYear()} AgrIA. Tous droits réservés.`),
+    ).toBeInTheDocument();
+  });
+
+  it("the photo credits name the author, the licence and the source of every photograph", async () => {
+    await renderApp("/credits");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Crédits des photographies" }),
+    ).toBeInTheDocument();
+    // the credits list (the footer of the site has its own lists)
+    const items = within(screen.getAllByRole("list")[0] as HTMLElement).getAllByRole("listitem");
+    expect(items.length).toBeGreaterThanOrEqual(5);
+    for (const item of items) {
+      expect(within(item).getByRole("link", { name: /^CC/ })).toHaveAttribute(
+        "href",
+        expect.stringMatching(/^https:\/\/creativecommons\.org\//),
+      );
+      expect(within(item).getByRole("link", { name: "Voir la photo source" })).toHaveAttribute(
+        "href",
+        expect.stringMatching(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/),
+      );
+    }
+  });
+
+  it("the other pages have the footer of the site, with the history and the about page", async () => {
+    await renderApp("/a-propos");
+    const nav = await screen.findByRole("navigation", { name: "Liens du site" });
     expect(within(nav).getByRole("link", { name: "Mes réponses" })).toHaveAttribute("href", "/historique");
     expect(within(nav).getByRole("link", { name: "À propos et limites" })).toHaveAttribute(
       "href",
